@@ -29,21 +29,18 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      # BƯỚC SỬA LỖI QUAN TRỌNG: Tạo symlink thay vì đổi tên thư mục
+      # Tạo symlink để Gradle tìm thấy SDK 37
       - name: Fix Android 37 SDK with symlink
         run: |
           SDK_PLATFORMS="$ANDROID_SDK_ROOT/platforms"
-          # Kiểm tra nếu thư mục android-37.0 tồn tại và android-37 chưa có
           if [ -d "$SDK_PLATFORMS/android-37.0" ] && [ ! -d "$SDK_PLATFORMS/android-37" ]; then
-            echo "Creating symlink: android-37 -> android-37.0"
             ln -s "$SDK_PLATFORMS/android-37.0" "$SDK_PLATFORMS/android-37"
           fi
-          echo "--- Kiểm tra thư mục platforms ---"
-          ls -la "$SDK_PLATFORMS"
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
+      # Tự động vá lỗi Kotlin cho tất cả plugin Capacitor
       - name: Auto Patch Capacitor Kotlin
         run: |
           find node_modules/@capacitor -type f -name "build.gradle" -exec sed -i '1i apply plugin: "org.jetbrains.kotlin.android"' {} +
