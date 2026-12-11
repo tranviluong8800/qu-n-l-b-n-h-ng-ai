@@ -42,16 +42,9 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # BƯỚC QUAN TRỌNG: Tự động vá lỗi Kotlin trong thư viện Filesystem trên Github Actions
-      - name: Patch Capacitor Filesystem build.gradle
-        run: |
-          FILE="node_modules/@capacitor/filesystem/android/build.gradle"
-          if [ -f "$FILE" ]; then
-            # Kiểm tra xem đã có dòng apply plugin chưa, nếu chưa thì chèn lên đầu file
-            if ! grep -q "org.jetbrains.kotlin.android" "$FILE"; then
-              sed -i '1i apply plugin: "org.jetbrains.kotlin.android"' "$FILE"
-            fi
-          fi
+      # BƯỚC ĐÃ ĐƯỢC SỬA: Chạy script tự động vá TẤT CẢ các plugin bị lỗi Kotlin
+      - name: Patch Capacitor Kotlin issues
+        run: node scripts/patch-capacitor.js
 
       - name: Type-check & build web bundle
         run: |
