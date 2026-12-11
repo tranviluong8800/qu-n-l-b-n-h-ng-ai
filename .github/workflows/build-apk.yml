@@ -29,7 +29,6 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      # Tạo symlink để Gradle tìm thấy SDK 37
       - name: Fix Android 37 SDK with symlink
         run: |
           SDK_PLATFORMS="$ANDROID_SDK_ROOT/platforms"
@@ -40,10 +39,10 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # Tự động vá lỗi Kotlin cho tất cả plugin Capacitor
-      - name: Auto Patch Capacitor Kotlin
+      # BƯỚC SỬA LỖI MỚI: Tự động XÓA plugin Kotlin thừa khỏi các file build.gradle của Capacitor
+      - name: Remove explicit Kotlin plugin from Capacitor
         run: |
-          find node_modules/@capacitor -type f -name "build.gradle" -exec sed -i '1i apply plugin: "org.jetbrains.kotlin.android"' {} +
+          find node_modules/@capacitor -type f -name "build.gradle" -exec sed -i '/apply plugin: .org\.jetbrains\.kotlin\.android./d' {} +
 
       - name: Type-check & build web bundle
         run: |
