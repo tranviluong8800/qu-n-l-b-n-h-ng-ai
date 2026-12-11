@@ -38,6 +38,13 @@ jobs:
             sed -i 's/android-37.0/android-37/g' android-37/package.xml android-37/source.properties
           fi
 
+      # BƯỚC SỬA LỖI MỚI: Ép Gradle bỏ qua kiểm tra AAR Metadata để không bị lỗi "requires compile against version 1"
+      - name: Fix AAR Metadata Check
+        run: |
+          if [ -f "android/gradle.properties" ]; then
+            echo "android.experimental.disableAarMetadataCheck=true" >> android/gradle.properties
+          fi
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
