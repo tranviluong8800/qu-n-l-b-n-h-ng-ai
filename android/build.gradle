@@ -1,14 +1,13 @@
+
 buildscript {
     repositories {
         google()
         mavenCentral()
     }
+
     dependencies {
-        // Nâng cấp AGP lên 9.1.0 để đáp ứng yêu cầu của AndroidX
-        classpath 'com.android.tools.build:gradle:9.1.0' 
-        classpath 'com.google.gms:google-services:4.4.2'
-        // Nâng cấp Kotlin lên 2.4.21 để tương thích với AGP 9.x
-        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21' 
+        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.google.gms:google-services:4.5.0'
     }
 }
 
@@ -21,6 +20,6 @@ allprojects {
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
 }
