@@ -32,10 +32,10 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # BƯỚC QUAN TRỌNG NHẤT: Tự động tìm và vá mọi file build.gradle của Capacitor
+      # Tự động vá lỗi Kotlin cho TẤT CẢ plugin Capacitor
       - name: Auto Patch Capacitor Kotlin
         run: |
-          find node_modules/@capacitor -name "build.gradle" | xargs sed -i '1i apply plugin: "org.jetbrains.kotlin.android"'
+          find node_modules/@capacitor -type f -name "build.gradle" -exec sed -i '1i apply plugin: "org.jetbrains.kotlin.android"' {} +
 
       - name: Type-check & build web bundle
         run: |
