@@ -6,8 +6,9 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:9.4.1'
-        classpath 'com.google.gms:google-services:4.5.0'
+        // Đã hạ cấp từ 9.4.1 xuống 8.2.1 để fix lỗi xung đột thư viện Contacts
+        classpath 'com.android.tools.build:gradle:8.2.1'
+        classpath 'com.google.gms:google-services:4.4.2'
     }
 }
 
