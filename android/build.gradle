@@ -4,9 +4,11 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.7.3' // Nâng cấp AGP
+        // Nâng cấp AGP lên 8.13.0 để đáp ứng yêu cầu của các thư viện AndroidX mới
+        classpath 'com.android.tools.build:gradle:8.13.0' 
         classpath 'com.google.gms:google-services:4.4.2'
-        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22'
+        // Nâng cấp Kotlin lên 1.9.24 để tương thích với AGP mới
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24' 
     }
 }
 
