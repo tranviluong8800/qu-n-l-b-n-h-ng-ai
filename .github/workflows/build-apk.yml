@@ -29,22 +29,18 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      - name: Cache Gradle packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
-          restore-keys: |
-            gradle-${{ runner.os }}-
-
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # BƯỚC ĐÃ ĐƯỢC SỬA: Chạy script tự động vá TẤT CẢ các plugin bị lỗi Kotlin
+      # BƯỚC QUAN TRỌNG 1: Tự động vá lỗi Kotlin cho tất cả plugin Capacitor
       - name: Patch Capacitor Kotlin issues
         run: node scripts/patch-capacitor.js
+
+      # BƯỚC QUAN TRỌNG 2: Xóa cache Gradle cũ để tránh dùng lại file build.gradle lỗi
+      - name: Clean Gradle cache
+        run: |
+          rm -rf ~/.gradle/caches
+          rm -rf ~/.gradle/wrapper
 
       - name: Type-check & build web bundle
         run: |
