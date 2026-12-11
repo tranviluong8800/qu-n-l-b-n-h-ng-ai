@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "cap:sync": "npx cap sync android"
+    "cap:sync": "npx cap sync android",
+    "postinstall": "node -e \"const fs=require('fs'); const p='node_modules/@capacitor/filesystem/android/build.gradle'; if(fs.existsSync(p)){ let c=fs.readFileSync(p,'utf8'); if(!c.includes('org.jetbrains.kotlin.android')){ fs.writeFileSync(p, 'apply plugin: \\'org.jetbrains.kotlin.android\\'\\n' + c); } }\""
   },
   "dependencies": {
     "@capacitor-community/contacts": "^8.0.0",
