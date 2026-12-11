@@ -32,15 +32,10 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # BƯỚC QUAN TRỌNG 1: Tự động vá lỗi Kotlin cho tất cả plugin Capacitor
-      - name: Patch Capacitor Kotlin issues
-        run: node scripts/patch-capacitor.js
-
-      # BƯỚC QUAN TRỌNG 2: Xóa cache Gradle cũ để tránh dùng lại file build.gradle lỗi
-      - name: Clean Gradle cache
+      # BƯỚC QUAN TRỌNG NHẤT: Tự động tìm và vá mọi file build.gradle của Capacitor
+      - name: Auto Patch Capacitor Kotlin
         run: |
-          rm -rf ~/.gradle/caches
-          rm -rf ~/.gradle/wrapper
+          find node_modules/@capacitor -name "build.gradle" | xargs sed -i '1i apply plugin: "org.jetbrains.kotlin.android"'
 
       - name: Type-check & build web bundle
         run: |
