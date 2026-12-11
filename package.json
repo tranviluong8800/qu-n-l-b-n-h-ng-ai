@@ -1,59 +1,30 @@
-{
-  "name": "vi-luong-ai-business",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "tsx server.ts",
-    "start": "node server.ts",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
-    "cap:sync": "npx cap sync android",
-    "postinstall": "node -e \"const fs=require('fs'); const p='node_modules/@capacitor/filesystem/android/build.gradle'; if(fs.existsSync(p)){ let c=fs.readFileSync(p,'utf8'); if(!c.includes('org.jetbrains.kotlin.android')){ fs.writeFileSync(p, 'apply plugin: \\'org.jetbrains.kotlin.android\\'\\n' + c); } }\""
-  },
-  "dependencies": {
-    "@capacitor-community/contacts": "^8.0.0",
-    "@capacitor-community/media": "^9.1.0",
-    "@capacitor-firebase/authentication": "^8.7.0",
-    "@capacitor/android": "^9.1.0",
-    "@capacitor/app": "^9.0.2",
-    "@capacitor/browser": "^9.0.2",
-    "@capacitor/cli": "^9.1.0",
-    "@capacitor/clipboard": "^9.0.2",
-    "@capacitor/core": "^9.1.0",
-    "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/geolocation": "^9.0.0",
-    "@capacitor/google-maps": "^9.0.1",
-    "@capacitor/network": "^9.0.2",
-    "@capacitor/preferences": "^9.0.2",
-    "@capacitor/splash-screen": "^9.0.2",
-    "@google/genai": "^3.7.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/leaflet": "^1.9.23",
-    "@vitejs/plugin-react": "^6.1.1",
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2",
-    "firebase": "^13.4.0",
-    "html2canvas": "^1.4.1",
-    "jspdf": "^4.2.1",
-    "leaflet": "^1.9.4",
-    "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+// scripts/patch-capacitor.js
+import fs from 'fs';
+import path from 'path';
+
+const baseDir = 'node_modules/@capacitor';
+
+if (fs.existsSync(baseDir)) {
+  const plugins = fs.readdirSync(baseDir);
+  let patchedCount = 0;
+
+  plugins.forEach(plugin => {
+    const filePath = path.join(baseDir, plugin, 'android', 'build.gradle');
+    if (fs.existsSync(filePath)) {
+      let content = fs.readFileSync(filePath, 'utf8');
+      // Nếu có gọi hàm kotlin() mà chưa khai báo plugin kotlin
+      if (content.includes('kotlin()') && !content.includes('org.jetbrains.kotlin.android')) {
+        const newContent = `apply plugin: 'org.jetbrains.kotlin.android'\n` + content;
+        fs.writeFileSync(filePath, newContent);
+        console.log(`✅ Đã tự động vá lỗi Kotlin cho: @capacitor/${plugin}`);
+        patchedCount++;
+      }
+    }
+  });
+
+  if (patchedCount === 0) {
+    console.log('ℹ️ Không có plugin Capacitor nào cần vá lỗi.');
+  } else {
+    console.log(`🎉 Đã vá thành công ${patchedCount} plugin.`);
   }
 }
