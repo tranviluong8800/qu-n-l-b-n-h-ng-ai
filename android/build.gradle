@@ -6,10 +6,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // Đã hạ cấp từ 9.4.1 xuống 8.2.1 để fix lỗi xung đột thư viện Contacts
         classpath 'com.android.tools.build:gradle:8.2.1'
         classpath 'com.google.gms:google-services:4.4.2'
-        // Thêm classpath cho plugin Kotlin (cần thiết cho các module dùng Kotlin)
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22'
     }
 }
