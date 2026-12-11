@@ -27,7 +27,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools' # <--- Dòng quan trọng được thêm vào để fix lỗi
+          packages: 'platform-tools'
 
       - name: Cache Gradle packages
         uses: actions/cache@v4
@@ -41,6 +41,17 @@ jobs:
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
+
+      # BƯỚC QUAN TRỌNG: Tự động vá lỗi Kotlin trong thư viện Filesystem trên Github Actions
+      - name: Patch Capacitor Filesystem build.gradle
+        run: |
+          FILE="node_modules/@capacitor/filesystem/android/build.gradle"
+          if [ -f "$FILE" ]; then
+            # Kiểm tra xem đã có dòng apply plugin chưa, nếu chưa thì chèn lên đầu file
+            if ! grep -q "org.jetbrains.kotlin.android" "$FILE"; then
+              sed -i '1i apply plugin: "org.jetbrains.kotlin.android"' "$FILE"
+            fi
+          fi
 
       - name: Type-check & build web bundle
         run: |
